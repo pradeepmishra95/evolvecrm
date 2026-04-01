@@ -1,0 +1,14 @@
+node_modules
+.next
+dist
+build
+out
+public
+/.vercel
+coverage
+coverage/**
+*.lock
+*.log
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

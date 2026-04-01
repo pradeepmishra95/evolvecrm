@@ -1,5 +1,21 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## CRM Direction
+
+This CRM is now structured to stay simple and lead-first.
+
+Primary lead channels:
+
+- Instagram chat -> CRM inbox for instant replies
+- Instagram lead forms -> CRM leads
+- WhatsApp chat -> CRM inbox for instant replies
+- Phone calls -> CRM call logs
+- Walk-in visitors -> `/walk-in` form
+- Facebook lead forms -> CRM leads
+
+The old Supabase layer has been removed from the app codebase.
+Firebase is now the intended backend for CRM data persistence.
+
 ## Getting Started
 
 First, run the development server:
@@ -15,6 +31,27 @@ bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## Firebase Setup
+
+Add these environment variables before using live Firebase-backed CRM routes:
+
+```bash
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your-project-id
+FIREBASE_PROJECT_ID=your-project-id
+FIREBASE_CLIENT_EMAIL=your-service-account-email
+FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+```
+
+Optional:
+
+```bash
+NEXT_PUBLIC_FIREBASE_DATA_SYNC=false
+```
+
+Most non-core dashboard modules still fall back to mock data unless you wire their
+Firebase collections individually. The lead, inbox, Meta webhook, call-log, and
+walk-in intake flows are the primary Firebase-ready paths.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
